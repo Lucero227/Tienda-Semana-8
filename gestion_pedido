@@ -1,0 +1,26 @@
+<?php
+// MÓDULO GETSION PEDIDO
+function registrar_pedido($cliente, $productos, $costoEnvio)
+{
+ if (empty($productos)) 
+    {
+     return ["estado" => "error", "mensaje" => "El carro de compras está vacío."];
+    }
+    $subtotal = 0;
+    foreach ($productos as $item)
+    {
+        $subtotal += $item['precio'] * $item['cantidad'];
+    }
+    $total = $subtotal + $costoEnvio;
+    return [ "estado" => "confirmado",
+             "cliente" => htmlspecialchars($cliente),
+             "subtotal" => $subtotal,
+             "envio" => $costoEnvio,
+             "total_pagar" => $total ];
+}
+// EJECUCIÓN CON PRODUCTOS
+$carro = [ ["nombre" => "Aceite de Oliva Extra Virgen 500ml", "precio" => 12500, "cantidad" => 2],
+           ["nombre" => "Queso Maduro Artesanal 400g", "precio" => 9800, "cantidad" => 1] ];
+$resultado = registrar_pedido("Camila Rojas", $carro, 3500);
+print_r($resultado);
+?>
